@@ -81,8 +81,8 @@ function resetForm() {
   form.reset();
   idInput.value = '';
   updateCounter();
-  formTitle.textContent = 'Jot it down';
-  saveBtn.textContent = 'Pin note';
+  formTitle.textContent = 'Note to self';
+  saveBtn.textContent = 'Save note';
   cancelBtn.hidden = true;
 }
 
@@ -107,7 +107,7 @@ form.addEventListener('submit', async e => {
     });
     const data = await res.json();
     if (!res.ok) return show(data.message || 'Something went wrong.', 'error');
-    show(id ? 'Note updated.' : 'Note pinned.', 'ok');
+    show(id ? 'Note updated.' : 'Note Saved.', 'ok');
     resetForm();
     loadNotes();
   } catch {
